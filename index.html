@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GMPY.COM - Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f5f9;
+  min-height: 100vh;
+}
+
+.header {
+  background: #20a9df;
+  height: 390px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.header h1 {
+  font-size: 48px;
+  letter-spacing: 2px;
+}
+
+.header p {
+  margin-top: 15px;
+  font-size: 17px;
+}
+
+.login-box {
+  background: #f4f5f9;
+  width: 90%;
+  max-width: 430px;
+  margin: -35px auto 30px;
+  position: relative;
+  padding: 25px 10px;
+}
+
+.login-box h2 {
+  text-align: center;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 19px;
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 17px;
+  font-size: 17px;
+  outline: none;
+  background: white;
+}
+
+input:focus {
+  border-color: #0860ff;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 17px;
+  margin-bottom: 18px;
+  padding-left: 18px;
+}
+
+.phone span {
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.phone input {
+  border: none;
+  margin: 0;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0 25px;
+  font-size: 14px;
+}
+
+button {
+  width: 100%;
+  padding: 19px;
+  background: #0755f8;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+button:active {
+  background: #003dcc;
+}
+
+.register {
+  text-align: center;
+  margin: 25px 0;
+}
+
+.register a {
+  color: #111;
+  font-weight: bold;
+}
+
+.privacy {
+  text-align: center;
+  font-size: 12px;
+  color: #777;
+  margin-top: 20px;
+}
+
+.success {
+  display: none;
+  min-height: 100vh;
+  background: #20a9df;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.success h1 {
+  font-size: 40px;
+  margin-bottom: 45px;
+}
+
+.success h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.success p {
+  font-size: 23px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginPage">
+
+  <div class="header">
+    <h1>GMPY.COM</h1>
+    <p>Welcome to GMPY Services</p>
+  </div>
+
+  <div class="login-box">
+
+    <h2>User Login</h2>
+
+    <form id="loginForm">
+
+      <div class="phone">
+        <span>+91</span>
+        <input
+          type="tel"
+          id="mobile"
+          placeholder="Enter phone number"
+          maxlength="10"
+          inputmode="numeric"
+          required
+        >
+      </div>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="GMPY account password"
+        required
+      >
+
+      <input
+        type="password"
+        id="pin"
+        placeholder="6-digit PIN"
+        maxlength="6"
+        inputmode="numeric"
+        required
+      >
+
+      <div class="options">
+        <label>
+          <input type="checkbox" id="remember"
+          style="width:auto; margin:0;">
+          Remember Me
+        </label>
+        <a href="#" onclick="alert('Contact GMPY support')">
+          Help
+        </a>
+      </div>
+
+      <button type="submit">Login</button>
+
+    </form>
+
+    <div class="register">
+      Secure GMPY Account
+    </div>
+
+    <p class="privacy">
+      Demo version. Login details are not sent or stored.
+      OTP verification is not configured yet.
+    </p>
+
+  </div>
+</div>
+
+<div class="success" id="successPage">
+  <h1>GMPY.COM</h1>
+  <h2>Thanks for Visit!</h2>
+  <p>Connect Soon</p>
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const mobile = document.getElementById("mobile").value;
+  const password = document.getElementById("password");
+  const pin = document.getElementById("pin");
+
+  if (!/^[0-9]{10}$/.test(mobile)) {
+    alert("Please enter a valid 10-digit mobile number.");
+    return;
+  }
+
+  if (password.value.length < 1 ||
+      !/^[0-9]{6}$/.test(pin.value)) {
+    alert("Please enter your details correctly.");
+    return;
+  }
+
+  // Demo only: do not send or save credentials.
+  password.value = "";
+  pin.value = "";
+
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("successPage").style.display = "flex";
+
+});
+
+</script>
+
+</body>
+</html>
